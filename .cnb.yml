@@ -15,9 +15,6 @@ main:
       imports:
         - https://cnb.cool/h1s97x/secret-env/-/blob/main/env.yml
       stages:
-        - name: prepare local gh-pages branch
-          image: cnbcool/cnb-cli:latest
-          script: git branch -f gh-pages HEAD
         - name: sync to github
           image: tencentcom/git-sync
           settings:
@@ -25,9 +22,9 @@ main:
             auth_type: https
             username: ${GITHUB_USERNAME}
             password: ${GITHUB_TOKEN}
-            branch: gh-pages
+            branch: main
             push_tags: true
-            # 临时：历史重写前把完整旧历史备份到 gh-pages（贡献统计分支）
+            # 临时：历史重写后强推统一后的 main 到 GitHub，收尾后恢复 rebase
             sync_mode: push
             force: true
 
