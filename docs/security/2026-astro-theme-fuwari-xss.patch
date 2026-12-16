@@ -1,0 +1,110 @@
+diff --git a/src/pages/posts/[...slug].astro b/src/pages/posts/[...slug].astro
+index f513d1f..a3151e2 100644
+--- a/src/pages/posts/[...slug].astro
++++ b/src/pages/posts/[...slug].astro
+@@ -42,15 +42,24 @@ const jsonLd = {
+ 	datePublished: formatDateToYYYYMMDD(entry.data.published),
+ 	inLanguage: entry.data.lang
+ 		? entry.data.lang.replace("_", "-")
+ 		: siteConfig.lang.replace("_", "-"),
+ 	// TODO include cover image here
+ };
++
++// 序列化为可安全内联进 <script> 的 JSON：把 < > & 以及 U+2028/U+2029 转成 \uXXXX 转义。
++// 单纯 JSON.stringify 不转义 `</script>`，会导致 head 内联脚本被提前闭合（XSS）。
++const safeJsonLd = JSON.stringify(jsonLd)
++	.replace(/</g, "\\u003c")
++	.replace(/>/g, "\\u003e")
++	.replace(/&/g, "\\u0026")
++	.replace(/\u2028/g, "\\u2028")
++	.replace(/\u2029/g, "\\u2029");
+ ---
+ <MainGridLayout banner={entry.data.image} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
+-    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
++    <script is:inline slot="head" type="application/ld+json" set:html={safeJsonLd}></script>
+     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
+         <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
+             {}
+         ]}>
+             <!-- word count and reading time -->
+             <div class="flex flex-row text-black/30 dark:text-white/30 gap-5 mb-3 transition onload-animation">
+diff --git a/src/plugins/rehype-component-github-card.mjs b/src/plugins/rehype-component-github-card.mjs
+index e37e948..e0a049a 100644
+--- a/src/plugins/rehype-component-github-card.mjs
++++ b/src/plugins/rehype-component-github-card.mjs
+@@ -1,9 +1,12 @@
+ /// <reference types="mdast" />
+ import { h } from "hastscript";
+ 
++// owner/repo：GitHub 用户名/组织名只含字母数字与 `-`，仓库名还允许 `.` 和 `_`。
++const REPO_PATTERN = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
++
+ /**
+  * Creates a GitHub Card component.
+  *
+  * @param {Object} properties - The properties of the component.
+  * @param {string} properties.repo - The GitHub repository in the format "owner/repo".
+  * @param {import('mdast').RootContent[]} children - The children elements of the component.
+@@ -12,20 +15,22 @@ import { h } from "hastscript";
+ export function GithubCardComponent(properties, children) {
+ 	if (Array.isArray(children) && children.length !== 0)
+ 		return h("div", { class: "hidden" }, [
+ 			'Invalid directive. ("github" directive must be leaf type "::github{repo="owner/repo"}")',
+ 		]);
+ 
+-	if (!properties.repo || !properties.repo.includes("/"))
++	// 只允许 "owner/repo" 形式的 GitHub 标识符。repo 会被拼进内联 <script>，
++	// 不校验的话 `a/b');alert(1);//` 这类输入可闭合字符串注入任意 JS。
++	const repo = properties.repo;
++	if (typeof repo !== "string" || !REPO_PATTERN.test(repo))
+ 		return h(
+ 			"div",
+ 			{ class: "hidden" },
+ 			'Invalid repository. ("repo" attributte must be in the format "owner/repo")',
+ 		);
+ 
+-	const repo = properties.repo;
+ 	const cardUuid = `GC${Math.random().toString(36).slice(-6)}`; // Collisions are not important
+ 
+ 	const nAvatar = h(`div#${cardUuid}-avatar`, { class: "gc-avatar" });
+ 	const nLanguage = h(
+ 		`span#${cardUuid}-language`,
+ 		{ class: "gc-language" },
+@@ -51,31 +56,34 @@ export function GithubCardComponent(properties, children) {
+ 	);
+ 
+ 	const nStars = h(`div#${cardUuid}-stars`, { class: "gc-stars" }, "00K");
+ 	const nForks = h(`div#${cardUuid}-forks`, { class: "gc-forks" }, "0K");
+ 	const nLicense = h(`div#${cardUuid}-license`, { class: "gc-license" }, "0K");
+ 
++	// 以 JSON 字面量形式注入，双保险：即使白名单将来放宽也不会破坏脚本结构。
++	const repoJson = JSON.stringify(repo);
++
+ 	const nScript = h(
+ 		`script#${cardUuid}-script`,
+ 		{ type: "text/javascript", defer: true },
+ 		`
+-      fetch('https://api.github.com/repos/${repo}', { referrerPolicy: "no-referrer" }).then(response => response.json()).then(data => {
++	      fetch("https://api.github.com/repos/" + ${repoJson}, { referrerPolicy: "no-referrer" }).then(response => response.json()).then(data => {
+         document.getElementById('${cardUuid}-description').innerText = data.description?.replace(/:[a-zA-Z0-9_]+:/g, '') || "Description not set";
+         document.getElementById('${cardUuid}-language').innerText = data.language;
+         document.getElementById('${cardUuid}-forks').innerText = Intl.NumberFormat('en-us', { notation: "compact", maximumFractionDigits: 1 }).format(data.forks).replaceAll("\u202f", '');
+         document.getElementById('${cardUuid}-stars').innerText = Intl.NumberFormat('en-us', { notation: "compact", maximumFractionDigits: 1 }).format(data.stargazers_count).replaceAll("\u202f", '');
+         const avatarEl = document.getElementById('${cardUuid}-avatar');
+         avatarEl.style.backgroundImage = 'url(' + data.owner.avatar_url + ')';
+         avatarEl.style.backgroundColor = 'transparent';
+         document.getElementById('${cardUuid}-license').innerText = data.license?.spdx_id || "no-license";
+         document.getElementById('${cardUuid}-card').classList.remove("fetch-waiting");
+-        console.log("[GITHUB-CARD] Loaded card for ${repo} | ${cardUuid}.")
++        console.log("[GITHUB-CARD] Loaded card for " + ${repoJson} + " | ${cardUuid}.")
+       }).catch(err => {
+         const c = document.getElementById('${cardUuid}-card');
+         c?.classList.add("fetch-error");
+-        console.warn("[GITHUB-CARD] (Error) Loading card for ${repo} | ${cardUuid}.")
++        console.warn("[GITHUB-CARD] (Error) Loading card for " + ${repoJson} + " | ${cardUuid}.")
+       })
+     `,
+ 	);
+ 
+ 	return h(
+ 		`a#${cardUuid}-card`,
