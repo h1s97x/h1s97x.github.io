@@ -15,6 +15,9 @@ main:
       imports:
         - https://cnb.cool/h1s97x/secret-env/-/blob/main/env.yml
       stages:
+        - name: prepare local gh-pages branch
+          image: cnbcool/cnb-cli:latest
+          script: git branch -f gh-pages HEAD
         - name: sync to github
           image: tencentcom/git-sync
           settings:
