@@ -135,7 +135,7 @@ notebook: notes
 2. 继承 - 专为将实例关系图 (ERD) 应用于面向对象设计而设的一种关系。它在面向对象设计中的继承概念互相呼应。"is-a" relationship
 3. 聚合 - 面向对象设计中的一种对象组合的形式，是另一类的一部分。“has-a” relationship
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/software-engineering/class-diagram-example.png，待你提供后重新引用 -->
+![class-diagram-example.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/uml-class-diagram-20261216.png)
 
 ### 序列图 (Sequence Diagram)
 
@@ -196,7 +196,7 @@ notebook: notes
 
 7.4 汇款成功
 8，提示用户支付成功
-<!-- TODO(IMG): 缺失原图，原路径 /images/software-engineering/UML-sequence-diagram.png，待你提供后重新引用 -->
+![UML-sequence-diagram.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/uml-sequence-diagram-20261216.png)
 
 ### 状态机图 (State Machine Diagram)
 

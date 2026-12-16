@@ -29,7 +29,7 @@ notebook: notes
 [OllyDBG完美教程(超强入门级) - xueyoo - 博客园 (cnblogs.com)](https://www.cnblogs.com/xueyoo/articles/4938538.html)
 
 **OllyDBG界面认识**
-<!-- TODO(IMG): 缺失原图，原路径 /images/Network-attack/OB-desktop.png，待你提供后重新引用 -->
+![OB-desktop.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/network-ob-desktop-20261216.png)
 
 - 反汇编窗口：显示被调试程序的反汇编代码。用鼠标左键点击注释标签可以切换注释显示的方式。如果需要修改代码，直接在这里在修改，比如“使用NOP填充”。
 
@@ -47,7 +47,7 @@ notebook: notes
 
 **调试方法**
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/Network-attack/debug-shortcut-key.png，待你提供后重新引用 -->
+![debug-shortcut-key.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/network-debug-shortcut-20261216.webp)
 
 F2：设置断点。只要在光标定位的位置（上图中灰色条）按F2键即可，再按一次F2键则会删除断点。（相当于 SoftICE 中的 F9）
 F8：单步跳过。每按一次这个键执行一条反汇编窗口中的一条指令，遇到 CALL 等子程序不进入其代码。（相当于 SoftICE 中的 F10）
@@ -127,7 +127,7 @@ ESP 定律法是脱壳的利器，是应用频率最高的脱壳方法之一。E
 
 具体操作步骤：pushad开头，F8一次以后，8个寄存器只有ESP是红色时候，就可以使用该定律。
 右键ESP 选择数据窗口跟随，数据窗口下硬件访问断点，F9运行，此时已经接近OEP。
-<!-- TODO(IMG): 缺失原图，原路径 /images/Network-attack/pvz-shell.png，待你提供后重新引用 -->
+![pvz-shell.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/network-pvz-shell-20261216.png)
 
 ### 逆向分析
 
@@ -135,7 +135,7 @@ ESP 定律法是脱壳的利器，是应用频率最高的脱壳方法之一。E
 
 > 之前分析的时候一直没开游戏只对辅助od，结果破壳破了好久也没成功，但就算破壳也无法直接获取到源码，只能看汇编，破解还是要在游戏中去进行，辅助修改游戏的内存，只要对写内存操作打断点就可以观察具体的修改。踩了这样一个坑，希望引以为戒。
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/Network-attack/PVZ-analysis-1.png，待你提供后重新引用 -->
+![PVZ-analysis-1.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/network-pvz-analysis-20261216.png)
 
 #### 阳光修改
 

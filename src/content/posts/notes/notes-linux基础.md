@@ -776,9 +776,9 @@ Linux 将分属不同分区的、单独的文件系统整理形成一个系统�
 
 ![img](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/linux-02-20261014.webp)
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/文件系统-1.png，待你提供后重新引用 -->
+![文件系统-1.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/filesystem-01-20261216.png)
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/文件系统-2.png，待你提供后重新引用 -->
+![文件系统-2.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/filesystem-02-20261216.png)
 
 ## Chapter 4 Linux 权限管理
 
@@ -845,11 +845,11 @@ a all=ugo,即所有用户
 •文件权限值为该类型用户对文件的读、写、执行权限值的累加：
 读(r)：4 写(w)：2 执行(x)：1 禁止(-)：0
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/权限管理-1.png，待你提供后重新引用 -->
+![权限管理-1.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/permission-management-01-20261216.png)
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/权限管理-2.png，待你提供后重新引用 -->
+![权限管理-2.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/permission-management-02-20261216.png)
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/权限管理-3.png，待你提供后重新引用 -->
+![权限管理-3.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/permission-management-03-20261216.png)
 
 **重要**：
 
@@ -865,7 +865,7 @@ a all=ugo,即所有用户
 
 一个目录同时具有读权限和执行权限才可以打开并查看内部文件，而一个目录要有写权限才允许在其中创建其它文件，这是因为目录文件实际保存着该目录里面的文件的列表等信息
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/权限管理-4.png，待你提供后重新引用 -->
+![权限管理-4.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/permission-management-04-20261216.png)
 
 ## Chapter 5 Linux 常用工具
 
@@ -1045,7 +1045,7 @@ vi [-options] [+n] [file]
 >:1,$s/str1/str2/g
 > 用字符串 str2 替换正文中所有出现的字符串 str1
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/vim-vi-workmodel.png，待你提供后重新引用 -->
+![vim-vi-workmodel.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/vim-vi-workmodel-20261216.png)
 
 ##### 命令模式和输入模式切换
 
@@ -1065,7 +1065,7 @@ vi [-options] [+n] [file]
 | :--: | :----------------------------------------: |
 |  :   | 切换到底线命令模式，以在最底一行输入命令。 |
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/Vim-introduction.jpg，待你提供后重新引用 -->
+![Vim-introduction.jpg](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/vim-introduction-20261216.jpg)
 
 | vim 环境的变更 |                                                    |
 | :------------- | -------------------------------------------------- |

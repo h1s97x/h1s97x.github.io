@@ -65,7 +65,7 @@ notebook: notes
 
 9）密码系统 （Cryptosystem ）：一个密码体制或密码系统是指由明文空间、密文空间、密钥空间、加密算法以及解密算法 组成的一个多元素集合体。
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/密码体制.png，待你提供后重新引用 -->
+![密码体制.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-cryptosystem-20261216.png)
 
 ### 密码的分类
 
@@ -133,21 +133,21 @@ notebook: notes
 
 ➢ 凯撒密码
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/Caesar-crypto.png，待你提供后重新引用 -->
+![Caesar-crypto.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-caesar-20261216.png)
 
 ➢ 仿射密码
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/仿射密码.png，待你提供后重新引用 -->
+![仿射密码.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-affine-cipher-20261216.png)
 
 ➢ 单表代换
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/单表代换.png，待你提供后重新引用 -->
+![单表代换.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-monoalphabetic-substitution-20261216.png)
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/单表代换密码-example.png，待你提供后重新引用 -->
+![单表代换密码-example.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-monoalphabetic-example-20261216.png)
 
 ➢ 多表代换
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/多表代换.png，待你提供后重新引用 -->
+![多表代换.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-polyalphabetic-substitution-20261216.png)
 
 #### 置换密码（又称为换位密码）
 
@@ -158,9 +158,9 @@ notebook: notes
 解密的时候会用到逆置换 σ’,
 即任意 x’∈X,存在唯一的 x∈X，使得 σ’(x’)=x 且·满足 σσ’=I
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/置换密码.png，待你提供后重新引用 -->
+![置换密码.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-transposition-cipher-20261216.png)
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/置换密码-example.png，待你提供后重新引用 -->
+![置换密码-example.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-transposition-example-20261216.png)
 
 ### 古典密码的唯密文攻击（Ciphtext Only Attack，COA）
 
@@ -175,7 +175,7 @@ notebook: notes
 
 这难不倒解密者，以英文字母为例，为了确定每个英文字母的出现频率，分析一篇或者数篇普通的英文文章，英文字母出现频率最高的是 e，接下来是 t，然后是 a……，然后检查要破解的密文，也将每个字母出现的频率整理出来，假设密文中出现频率最高的字母是 j，那么就可能是 e 的替身，如果密码文中出现频率次高的但是 P，那么可能是 t 的替身，以此类推便就能解开加密信息的内容。这就是频率分析法。
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/COA-频率分析.png，待你提供后重新引用 -->
+![COA-频率分析.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-coa-frequency-20261216.png)
 
 - 将明文字母的出现频率与密文字母的频率相比较的过程
 - 通过分析每个符号出现的频率而轻易地破译代换式密码
@@ -247,17 +247,17 @@ A2:压缩函数将一个较长的，固定长度的输入处理后，返回一�
 
 [生日悖论与哈希函数\_密码学中的生日悖论-CSDN 博客](https://blog.csdn.net/sinat_31854967/article/details/102947156)
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/生日攻击.png，待你提供后重新引用 -->
+![生日攻击.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-birthday-attack-20261216.png)
 
 ##### 哈希算法族
 
 MD 家族
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/hash-md族.png，待你提供后重新引用 -->
+![hash-md族.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-hash-md-20261216.png)
 
 SHA 系列
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/hash-SHA系列.png，待你提供后重新引用 -->
+![hash-SHA系列.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-hash-sha-20261216.png)
 
 ### 使用 hashlib 自由哈希
 
@@ -345,17 +345,17 @@ cob: 386685f06beecb9f35db2e22da429ec9
 
 l 哈希函数的构造原理：消息填充机制、压缩函数
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/hash函数构造.png，待你提供后重新引用 -->
+![hash函数构造.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-hash-function-20261216.png)
 
 ##### 压缩函数
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/hash函数构造-压缩函数.png，待你提供后重新引用 -->
+![hash函数构造-压缩函数.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-hash-compression-20261216.png)
 
 ##### SHA- -256 消息填充
 
 首先将比特“1”添加到消息的末尾，再添加 k 个零，这里 k 是方程`l+1+k=448 mod 512`的最小的非负解。然后再添加一个 64 比特长的块，其值等于消息 M 的长度/的二进制表示。使得填充后的消息的长度为 512 比特的倍数。
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/hash函数构造-消息填充.png，待你提供后重新引用 -->
+![hash函数构造-消息填充.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-hash-padding-20261216.png)
 
 ### 密钥派生
 
@@ -420,7 +420,7 @@ used for deriving a cryptographic key from a password.
 
 ### 保密通信模型
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/Shannon-通信模型.png，待你提供后重新引用 -->
+![Shannon-通信模型.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-shannon-model-20261216.png)
 
 ### 对称加密算法
 
@@ -438,7 +438,7 @@ used for deriving a cryptographic key from a password.
 
 ### 分组密码
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/分组密码.png，待你提供后重新引用 -->
+![分组密码.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-block-cipher-20261216.png)
 
 将明文消息编码表示后的二进制序列，划分成固定大小的块，每块分别在密钥的控制下变换成等长的二进制序列。
 
@@ -520,7 +520,7 @@ P2: 00000001 c2: 11101011 2.混乱: 在加密变换过程中明文、密钥以�
 
 安全多方计算于 1986 年由姚期智院士通过姚氏百万富翁问题提出：两个百万富翁街头邂逅，他们都想炫一下富，比一比谁更有钱，但是出于隐私，都不想让对方知道自己到底拥有多少财富，如何在不借助第三方的情况下，让他们知道谁更有钱。姚氏“百万富翁问题”后经发展，成为现代密码学中非常活跃的研究领域，即安全多方计算。
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/MPC-姚期智.png，待你提供后重新引用 -->
+![MPC-姚期智.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-mpc-yao-20261216.png)
 
 [安全多方计算之百万富翁问题-CSDN 博客](https://blog.csdn.net/qq_43751200/article/details/126293436#:~:text=百万富翁问题是姚期智先生在1982年提出的第一个安全双方计算问题,问题可以描述为 ：两个百万富翁街头邂逅，他们都想炫一下富，比比谁更有钱，但是出于隐私，都不想让对方知道自己到底拥有多少财富，如何在不借助第三方的情况下，让他们知道他们之间谁更有钱。)
 
@@ -528,9 +528,9 @@ P2: 00000001 c2: 11101011 2.混乱: 在加密变换过程中明文、密钥以�
 
 **问题可以描述为**：两个百万富翁街头邂逅，他们都想炫一下富，比比谁更有钱，但是出于隐私，都不想让对方知道自己到底拥有多少财富，如何在不借助第三方的情况下，让他们知道他们之间谁更有钱。
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/隐私计算-MPC.png，待你提供后重新引用 -->
+![隐私计算-MPC.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-privacy-mpc-20261216.png)
 
-<!-- TODO(IMG): 缺失原图，原路径 /images/cryptography/同态加密和秘密分享.png，待你提供后重新引用 -->
+![同态加密和秘密分享.png](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/crypto-homomorphic-secret-sharing-20261216.png)
 
 ### 同态加密
 
