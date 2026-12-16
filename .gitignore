@@ -12,3 +12,30 @@ dist
 
 # internal agent data
 .codebuddy/
+
+# 位图一律走图床 h1s97x/Pixy，仓库不再存放（favicon.ico 仍入库）
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+
+# 办公文档 / 演示文稿 / 压缩包不入库
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.pdf
+*.zip
+*.rar
+*.7z
+
+# Hexo 时代遗留目录（历史已清，防复现）
+.archive/
+source/
+public/images/
+themes/
+.qoder/

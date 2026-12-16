@@ -1,0 +1,35 @@
+# 文本文件统一按文本处理（仓库当前全部为 LF，无行尾转换噪音）
+* text=auto
+
+# 二进制资源：不做行尾转换、不生成文本 diff、不参与行级 merge
+# 说明：这里只打 binary，不额外加 -delta —— -delta 会关掉 git 的 delta 打包，
+# 反而可能让 pack 变大；真正防止体积复发的关卡在 .gitignore。
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.bmp binary
+*.ico binary
+*.pdf binary
+*.ppt binary
+*.pptx binary
+*.doc binary
+*.docx binary
+*.xls binary
+*.xlsx binary
+*.zip binary
+*.rar binary
+*.7z binary
+*.gz binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.mp3 binary
+*.mp4 binary
+*.psd binary
+
+# lock 文件高频重写，折叠 diff 噪音
+pnpm-lock.yaml linguist-generated=true
