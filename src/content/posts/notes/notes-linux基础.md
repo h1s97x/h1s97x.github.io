@@ -3,7 +3,7 @@ title: Linux基础
 description: "VIM 快速入门之常用命令解析 1,VIM 复制，粘贴，剪切，替换，查找\\哔哩哔哩\\bilibili 符号：『』❑ ➢ 图书名称: Ubuntu Linux 应"
 tags: [Linux]
 published: 2023-12-24T10:27:16+08:00
-updated: 2026-07-17T00:08:29+08:00
+updated: 2027-01-01T22:51:06+08:00
 category: 技术
 notebook: notes
 ---
@@ -67,7 +67,7 @@ notebook: notes
 
 如图所示，人类是无法直接控制硬件的（想象一个人捧着块硬盘自言自语的滑稽场景）。硬件设备由系统内核直接管理，但由于内核的复杂性太高，在访问时存在较大的风险，因此用户不能直接访问内核。虽然通过调用系统提供的 API（应用程序编程接口）就能实现某个功能，但哪怕实现“将一条信息通过互联网传输给别人”这样简单的任务，都要手动调用几十次 API 接口，使用起来太不切实际。而最外层的服务程序则是最贴近于用户端的，这些服务程序是集成了大量 API 接口的完整软件，微信、QQ 就是这样的服务程序。
 
-![第2章 新手必须掌握的Linux命令第2章 新手必须掌握的Linux命令](https://www.linuxprobe.com/wp-content/uploads/2020/05/%E7%94%A8%E6%88%B7%E4%B8%8E%E7%A1%AC%E4%BB%B6-1.jpg)
+![第2章 新手必须掌握的Linux命令第2章 新手必须掌握的Linux命令](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/linuxprobe-user-hardware-20270101.jpg)
 
 讲到这里，相信大家已经能够明白服务程序对用户和硬件所能发挥的作用了。如果把整台电脑比喻成人类社会，那么服务程序就是一名翻译官，负责将用户提出的需求转换成硬件能够接收的指令代码，然后再将处理结果反馈成用户能够读懂的内容格式。这样一来一回，用户就能使用硬件资源了。
 
@@ -128,7 +128,7 @@ Linux 发行版是由包含 Linux 内核和软件包管理系统的软件集合�
 
 #### 红帽企业版系统（RHEL,RedHatEnterpriseLinux）
 
-![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://www.linuxprobe.com/wp-content/uploads/2020/04/redhat.png)
+![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/linux-distro-redhat-logo-20270101.png)
 
 前文在介绍 Linux 系统的发展历史时，曾提到过红帽公司。红帽公司作为全球知名的开源技术厂商，其产品值得我们放到第一位来介绍。红帽公司成立于 1993 年，于 1998 年在纳斯达克上市，自从 1999 年起陆续收购了包括 JBoss 中间件供应商、CentOS（社区企业操作系统）、Ceph 企业级存储业务等在内的数十家高科技公司及热门产品，这么做的目的当然是为了对主营业务红帽企业版 Linux 进行增强。
 
@@ -138,7 +138,7 @@ Linux 发行版是由包含 Linux 内核和软件包管理系统的软件集合�
 
 #### CentOS 社区企业操作系统（Community Enterprise Operating System）
 
-![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://www.linuxprobe.com/wp-content/uploads/2015/01/centos.jpg)
+![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/linux-distro-centos-logo-20270101.jpg)
 
 顾名思义，CentOS 是由开源社区研发和维护的一款企业级 Linux 操作系统，在 2014 年 1 月被红帽公司正式收购。CentOS 系统最为人广泛熟悉的标签就是“免费”。如果您问一个运维“老鸟”选择 CentOS 系统的理由，他绝对不会跟你说更安全或更稳定，而只是说两个字—免费！由于红帽企业版 Linux 是开源软件，任何人都有修改和创建衍生品的权利，因此 CentOS 便是将红帽企业版 Linux 中的收费功能通通去掉，然后将新系统重新编译后发布给用户免费使用的 Linux 系统。也正因为其免费的特性，CentOS 拥有了广泛的用户。
 
@@ -146,7 +146,7 @@ Linux 发行版是由包含 Linux 内核和软件包管理系统的软件集合�
 
 #### Fedora Linux
 
-![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://www.linuxprobe.com/wp-content/uploads/2015/01/fedora-e1422160855872.png)
+![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/linux-distro-fedora-logo-20270101.png)
 
 Fedora 翻译为中文是“浅顶软呢男帽”的意思，翻译之后跟 Linux 系统很不搭界，所以更多人干脆将其音译为“费多拉”系统。Fedora Linux 是正正经经的红帽公司自己的产品，最初是为了给红帽企业版 Linux 制作和测试第三方软件而构建的产品，孕育了最早的开源社群，固定每 6 个月发布一个新版本，当前在全球已经有几百万的用户。
 
@@ -154,7 +154,7 @@ Fedora 是桌面版本的 Linux 系统，可以理解成是微软公司的 Windo
 
 #### Debian Linux
 
-![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://www.linuxprobe.com/wp-content/uploads/2015/01/debian.png)
+![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/linux-distro-debian-logo-20270101.png)
 
 一款基于 GNU 开源许可证的 Linux 系统，历史久远，最初发布于 1993 年 9 月。Debian 的名字取自创始人 Ian Murdock 和他女朋友 Debra 的姓氏组合。在维基百科中，Debian 被翻译为“蝶变”系统，多么浪漫而富有诗意的名字。但可惜国内的用户不买账，看着 Logo 一圈一圈的形状，硬生生地将经念歪了。这么多年下来，现在反而很少有人听说过蝶变系统这个名字了。
 
@@ -162,7 +162,7 @@ Debian 系统具有很强的稳定性和安全性，并且提供了免费的基�
 
 #### Ubuntu Linux
 
-![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://www.linuxprobe.com/wp-content/uploads/2020/04/ubuntu-e1624206289343.png)
+![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/linux-distro-ubuntu-logo-20270101.png)
 
 ubuntu 是一款桌面版 Linux 系统，以 Debian 为蓝本进行修改和衍生而来，发布周期为 6 个月。Ubuntu 的中文音译为“乌班图”，这个词最初来自于非洲南部部落使用的祖鲁语，意思是“我的存在是因为大家的存在”，体现了一种谦卑、感恩的价值观，寓意非常好。
 
@@ -170,7 +170,7 @@ Ubuntu 系统的第一个版本发布于 2004 年 10 月。2005 年 7 月，Ubun
 
 #### Kali Linux
 
-![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://www.linuxprobe.com/wp-content/uploads/2020/04/kali.jpg)
+![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/linux-distro-kali-logo-20270101.jpg)
 
 跟上面的呆萌大蜥蜴相比，Kali Linux 的 Logo 似乎有点凶巴巴，一副不好惹的样子。这款系统一般是供黑客或安全人员使用的，能够以此为平台对网站进行渗透测试，通俗来讲就是能“攻击”网站。Kali Linux 系统的前身名为 BackTrack，其设计用途就是进行数字鉴识和渗透测试，内置有 600 多款网站及系统的渗透测试软件，包括大名鼎鼎的 Nmap、Wireshark、sqlmap 等。Kali Linux 能够被安装到个人电脑、公司服务器，甚至手掌大小的树莓派（一款微型电脑）上，可以让人有一种随身携带了一个武器库的感觉，有机会真应该单独写本书聊聊它。
 
@@ -178,7 +178,7 @@ Ubuntu 系统的第一个版本发布于 2004 年 10 月。2005 年 7 月，Ubun
 
 一般情况下，软件的源代码只由编写者拥有，而开源（即开放源代码，Open Source Code）是指一种更自由的软件发布模式。简单来说，开源软件的特点就是把软件程序和源代码文件一起打包提供给用户，让用户在不受限制地使用某个软件功能的基础上还可以对代码按需修改，让软件更贴合硬件环境，让功能更符合工作需求。用户还可以将其编制成衍生产品再发布出去。用户一般享有使用自由、复制自由、修改自由、创建衍生品自由，以及收费自由。是的，您没有看错，用户具备创建衍生品和收费的自由。这也就是说，可以对一个开源软件进行深度定制化加工。如果修改过的程序更加好用，或者颇具新的特色，只要符合原作者的许可要求，我们就完全可以合法地将软件进行商标注册，以商业版的形式再发布出去，只要有新用户使用您的软件并支付相应的费用，那就是您的收入。这也正好符合了黑客和极客对自由的追求，因此在合作与竞争中，国内外的开源社区慢慢生长出了强健的根基，人气也非常高。
 
-![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://www.linuxprobe.com/wp-content/uploads/2020/04/OSI_Approved_License.png)
+![第0章 咱们先来谈谈为什么要学习Linux系统第0章 咱们先来谈谈为什么要学习Linux系统](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/osi-approved-license-logo-20270101.png)
 
 但是，如果开源软件只单纯追求“自由”而牺牲了程序员的利益，这肯定会影响程序员的创作热情。为了平衡两者的关系，截至目前，世界上已经有 100 多种被开源促进组织（OSI，Open Source Initiative）确认的开源许可证，用于保护开源工作者的权益。对于那些只知道一味抄袭、篡改、破解或者盗版他人作品的不法之徒，终归会在某一天收到法院的传票。
 

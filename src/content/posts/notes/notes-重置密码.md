@@ -3,7 +3,7 @@ title: 重置密码
 description: "--- 如果您忘记了 Ubuntu 上的用户密码，请不要担心。您可以非常轻松地重置 Ubuntu 密码。本指南介绍了在 Ubuntu 上更改 root 密码的简"
 tags: [Linux]
 published: 2025-12-27T23:46:11+08:00
-updated: 2026-07-17T00:08:29+08:00
+updated: 2027-01-01T22:51:06+08:00
 category: 生活
 notebook: notes
 ---
@@ -35,11 +35,11 @@ notebook: notes
 
 在 grub 菜单中，选择“Ubuntu 的高级选项”：
 
-![img](https://cn.linux-console.net/common-images/how-to-hack-ubuntu-password/new-grub-menu-ubuntu.png)
+![img](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/reset-ubuntu-password-grub-menu-20270101.webp)
 
 在这里，您将看到进入恢复模式的选项：
 
-![img](https://cn.linux-console.net/common-images/how-to-hack-ubuntu-password/boot-into-recovery-mode-ubuntu.jpg)
+![img](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/reset-ubuntu-password-recovery-entry-20270101.webp)
 
 它将带您进入黑屏，并快速显示几行输出。在这里等待几秒钟。
 
@@ -47,7 +47,7 @@ notebook: notes
 
 现在您将看到不同的恢复模式选项。这里您需要选择“**Root – Drop to root shell 提示**”。只需按 Enter 键即可选择此选项。就像下图这样：
 
-![img](https://cn.linux-console.net/common-images/how-to-hack-ubuntu-password/drop-to-root-prompt-1.png)
+![img](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/reset-ubuntu-password-root-shell-20270101.webp)
 
 您会看到，当您选择 root shell 提示选项时，底部会出现一个输入命令的选项。这是您的 root shell 提示符，您将在此处使用命令来重置密码。
 
@@ -92,7 +92,7 @@ exit
 
 退出后，您将返回恢复模式菜单。此处选择正常启动选项。
 
-![img](https://cn.linux-console.net/common-images/how-to-hack-ubuntu-password/recovery-mode-menu-ubuntu.png)
+![img](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/reset-ubuntu-password-recovery-menu-20270101.webp)
 
 将会出现有关图形模式兼容性的警告。不用担心。完全重新启动将解决与此相关的任何问题。
 
@@ -126,7 +126,7 @@ mount -rw -o remount /
 
 找到以 Linux 开头的行，将 ro 更改为 rw 并在该行末尾附加 init=/bin/Bash 。
 
-![img](https://cn.linux-console.net/common-images/how-to-hack-ubuntu-password/editing-grub-to-fix-nvidia-issue.jpg)
+![img](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/reset-ubuntu-password-grub-edit-20270101.webp)
 
 ### 步骤 3
 
@@ -170,11 +170,11 @@ Ubuntu 中有一个密钥环功能，用于保持密码锁定和安全。
 
 当您重置忘记的密码时，密钥环保持解锁状态，您可能会看到类似这样的错误消息。
 
-![img](https://cn.linux-console.net/common-images/how-to-hack-ubuntu-password/enter-password-to-unlock-your-login-keyring-ubuntu.jpg)
+![img](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/reset-ubuntu-password-keyring-unlock-20270101.webp)
 
 打开“密码和密钥”应用程序，然后在此处删除登录密码。
 
-![img](https://cn.linux-console.net/common-images/how-to-hack-ubuntu-password/delete-keyring-ubuntu.jpg)
+![img](https://raw.githubusercontent.com/h1s97x/Pixy/main/images/reset-ubuntu-password-keyring-delete-20270101.webp)
 
 当您尝试在 Ubuntu 中再次使用 Google Chrome 时，它会要求您创建一个新的密钥环。使用新的登录密码作为密钥环密码。
 
