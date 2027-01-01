@@ -20,7 +20,7 @@
     "@iconify-json/fa6-solid": "^1.2.4",
     "@iconify-json/material-symbols": "^1.2.50",
     "astro": "7.5.8",
-    "astro-theme-fuwari": "0.2.0",
+    "astro-theme-fuwari": "0.2.1",
     "pagefind": "^1.4.0",
     "sharp": "^0.34.5"
   },

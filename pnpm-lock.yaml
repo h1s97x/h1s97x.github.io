@@ -29,8 +29,8 @@ importers:
         specifier: 7.5.8
         version: 7.5.8(@astrojs/markdown-remark@7.4.0)(@types/node@24.5.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0)(terser@5.43.1)(yaml@2.9.1)
       astro-theme-fuwari:
-        specifier: 0.2.0
-        version: 0.2.0(@types/babel__core@7.20.5)(@types/node@24.5.2)(astro@7.5.8(@astrojs/markdown-remark@7.4.0)(@types/node@24.5.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0)(terser@5.43.1)(yaml@2.9.1))(jiti@2.7.0)(rolldown@1.6.0)(sass@1.80.4)(terser@5.43.1)(vite@8.4.6(@types/node@24.5.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0)(terser@5.43.1)(yaml@2.9.1))(yaml@2.9.1)
+        specifier: 0.2.1
+        version: 0.2.1(@types/babel__core@7.20.5)(@types/node@24.5.2)(astro@7.5.8(@astrojs/markdown-remark@7.4.0)(@types/node@24.5.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0)(terser@5.43.1)(yaml@2.9.1))(jiti@2.7.0)(rolldown@1.6.0)(sass@1.80.4)(terser@5.43.1)(vite@8.4.6(@types/node@24.5.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0)(terser@5.43.1)(yaml@2.9.1))(yaml@2.9.1)
       pagefind:
         specifier: ^1.4.0
         version: 1.4.0
@@ -2168,8 +2168,8 @@ packages:
     resolution: {integrity: sha512-0848V2WZuTPhqGSqLeZimLJZ5wmamMtWYzvA2kvg8s2DrUPZ3/nrTcHJWN0eJHt62jy7uvNxgTNiUJGIr7JNxg==}
     engines: {node: '>=22.12.0'}
 
-  astro-theme-fuwari@0.2.0:
-    resolution: {integrity: sha512-OFrCC2gb6IKpg0oxRIutLWAHIe30qolz7WJ5zixDMZZ8CBFwPnW1l+A5KihmH7qdK4Q+R05uAkG0GcZCtRozHw==}
+  astro-theme-fuwari@0.2.1:
+    resolution: {integrity: sha512-xj67yfYibFCJKGTBnR/w/w/V8LrUKZgV+q+xICDQp/ZdfWqjCT55CkqzgMzVxUyOb8bHB7tBpMi8uufo92/a9g==}
     peerDependencies:
       astro: ^5.0.0 || ^6.0.0 || ^7.0.0
 
@@ -7424,7 +7424,7 @@ snapshots:
       '@iconify/types': 2.0.0
       '@iconify/utils': 3.1.8
 
-  astro-theme-fuwari@0.2.0(@types/babel__core@7.20.5)(@types/node@24.5.2)(astro@7.5.8(@astrojs/markdown-remark@7.4.0)(@types/node@24.5.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0)(terser@5.43.1)(yaml@2.9.1))(jiti@2.7.0)(rolldown@1.6.0)(sass@1.80.4)(terser@5.43.1)(vite@8.4.6(@types/node@24.5.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0)(terser@5.43.1)(yaml@2.9.1))(yaml@2.9.1):
+  astro-theme-fuwari@0.2.1(@types/babel__core@7.20.5)(@types/node@24.5.2)(astro@7.5.8(@astrojs/markdown-remark@7.4.0)(@types/node@24.5.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0)(terser@5.43.1)(yaml@2.9.1))(jiti@2.7.0)(rolldown@1.6.0)(sass@1.80.4)(terser@5.43.1)(vite@8.4.6(@types/node@24.5.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0)(terser@5.43.1)(yaml@2.9.1))(yaml@2.9.1):
     dependencies:
       '@astrojs/markdown-remark': 7.4.0
       '@astrojs/rss': 4.0.20
