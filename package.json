@@ -19,8 +19,8 @@
     "@iconify-json/fa6-regular": "^1.2.4",
     "@iconify-json/fa6-solid": "^1.2.4",
     "@iconify-json/material-symbols": "^1.2.50",
-    "astro": "5.13.10",
-    "astro-theme-fuwari": "^0.1.7",
+    "astro": "7.5.8",
+    "astro-theme-fuwari": "file:../theme-astro7",
     "pagefind": "^1.4.0",
     "sharp": "^0.34.5"
   },
